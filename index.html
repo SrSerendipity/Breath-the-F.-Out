@@ -33,6 +33,29 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #watch svg{position:absolute;inset:0;width:100%;height:100%}
 #watch span{position:relative;font:200 40px/1 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #watch.idle span{opacity:.55}
+#intro{position:fixed;left:0;right:0;top:30%;text-align:center;pointer-events:none;color:#eef1ff;font:300 clamp(25px,6.9vw,33px)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;text-shadow:0 1px 14px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.4);padding:0 20px}
+#intro p{margin:.25em 0;text-wrap:balance;opacity:0;transform:translateY(8px);filter:blur(3px);transition:opacity 2.2s ease,transform 2.2s ease,filter 2.2s ease}
+#intro p.show{opacity:1;transform:none;filter:none}
+#intro p.gap{margin-top:1.3em}
+#intro.out p{opacity:0;transition:opacity 1.4s ease}
+#intro b{font-weight:600;letter-spacing:.06em}
+#intro .in{background:linear-gradient(180deg,#ff8a9c 0%,#ff2a4a 38%,#c4001f 62%,#8e0016 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 6px rgba(120,0,20,.55))}
+#intro .out{color:#bfe4ff;text-shadow:0 0 10px rgba(150,205,255,.45),0 1px 12px rgba(0,0,0,.5)}
+#intro em{font-style:italic}
+#focusLine{opacity:1!important;transform:none!important;filter:none!important}
+#focusLine .seg{opacity:0;transition:opacity 1.6s ease}
+#focusLine .seg.show{opacity:1}
+.gold{position:relative;display:inline-block;-webkit-text-stroke:1.4px #d6a53c;paint-order:stroke fill;text-shadow:0 0 7px rgba(255,196,80,.35)}
+.gold::after{content:attr(data-t);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:1.6px #fff4c8;paint-order:stroke fill;pointer-events:none;
+  -webkit-mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 0 0/300% 100% no-repeat;mask:linear-gradient(105deg,transparent 42%,#000 50%,transparent 58%) 0 0/300% 100% no-repeat;
+  animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%{-webkit-mask-position:100% 0;mask-position:100% 0}60%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
+#focusSvg{height:3em;width:auto;vertical-align:-.98em;overflow:visible;margin:-1.2em .05em -.15em .1em}
+#fPen{fill:none;stroke:#f3f5ff;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));transition:stroke-dashoffset 1.12s linear}
+#fPen.on{stroke-dashoffset:0!important}
+#fUnder{fill:none;stroke:#4aa8ff;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(74,168,255,.5));transition:stroke-dashoffset .5s cubic-bezier(.3,0,.2,1)}
+#fUnder.on{stroke-dashoffset:0!important}
+#intro.out .seg,#intro.out #focusSvg{opacity:0;transition:opacity 1.4s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
@@ -40,6 +63,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <body>
 <canvas id="c"></canvas>
 <div id="load"><i></i></div>
+<div id="intro" aria-live="polite">
+  <p>Breath <b class="in">IN</b> as the number Comes</p>
+  <p>Breath <b class="out">OUT</b> as the number Goes</p>
+  <p class="gap" id="focusLine"><span class="seg" id="kp">Keep your </span><svg id="focusSvg" viewBox="110 44 660 402" aria-label="Focus"><path id="fPen" d="M152 244 C161.3 239.3,192.0 226.0,208 216 C224.0 206.0,236.8 195.0,248 184 C259.2 173.0,265.2 162.7,275 150 C284.8 137.3,297.5 120.7,307 108 C316.5 95.3,326.3 82.3,332 74 C337.7 65.7,340.5 61.8,341 58 C341.5 54.2,338.0 51.7,335 51 C332.0 50.3,327.7 50.5,323 54 C318.3 57.5,313.3 64.3,307 72 C300.7 79.7,293.3 89.3,285 100 C276.7 110.7,266.0 123.7,257 136 C248.0 148.3,238.7 161.7,231 174 C223.3 186.3,217.3 197.7,211 210 C204.7 222.3,199.3 234.3,193 248 C186.7 261.7,179.7 277.0,173 292 C166.3 307.0,159.2 321.7,153 338 C146.8 354.3,140.2 374.3,136 390 C131.8 405.7,131.2 425.5,128 432 C124.8 438.5,119.5 433.7,117 429 C114.5 424.3,113.3 414.8,113 404 C112.7 393.2,113.3 375.7,115 364 C116.7 352.3,119.7 342.7,123 334 C126.3 325.3,128.8 317.3,135 312 C141.2 306.7,150.8 306.3,160 302 C169.2 297.7,182.5 290.3,190 286 C197.5 281.7,197.3 281.7,205 276 C212.7 270.3,227.5 258.5,236 252 C244.5 245.5,251.3 239.5,256 237 C260.7 234.5,262.2 236.0,264 237 C265.8 238.0,267.5 239.0,267 243 C266.5 247.0,264.3 253.8,261 261 C257.7 268.2,252.3 279.5,247 286 C241.7 292.5,234.7 297.7,229 300 C223.3 302.3,216.3 301.7,213 300 C209.7 298.3,209.3 293.5,209 290 C208.7 286.5,208.3 281.8,211 279 C213.7 276.2,217.7 275.2,225 273 C232.3 270.8,245.7 268.0,255 266 C264.3 264.0,273.2 264.2,281 261 C288.8 257.8,295.5 250.8,302 247 C308.5 243.2,315.8 239.2,320 238 C324.2 236.8,328.2 239.2,327 240 C325.8 240.8,318.3 240.3,313 243 C307.7 245.7,299.2 250.8,295 256 C290.8 261.2,288.0 268.5,288 274 C288.0 279.5,290.8 286.3,295 289 C299.2 291.7,306.2 292.0,313 290 C319.8 288.0,328.3 282.2,336 277 C343.7 271.8,352.2 265.2,359 259 C365.8 252.8,372.8 245.0,377 240 C381.2 235.0,383.7 228.2,384 229 C384.3 229.8,380.5 239.0,379 245 C377.5 251.0,374.7 259.8,375 265 C375.3 270.2,376.8 274.7,381 276 C385.2 277.3,393.8 276.3,400 273 C406.2 269.7,412.8 262.2,418 256 C423.2 249.8,427.8 241.3,431 236 C434.2 230.7,436.8 222.5,437 224 C437.2 225.5,432.5 237.7,432 245 C431.5 252.3,431.8 262.3,434 268 C436.2 273.7,440.2 277.5,445 279 C449.8 280.5,458.0 281.2,463 277 C468.0 272.8,469.7 260.8,475 254 C480.3 247.2,488.3 241.8,495 236 C501.7 230.2,509.0 226.0,515 219 C521.0 212.0,531.0 197.8,531 194 C531.0 190.2,521.0 194.7,515 196 C509.0 197.3,501.0 198.7,495 202 C489.0 205.3,482.7 210.7,479 216 C475.3 221.3,472.7 229.3,473 234 C473.3 238.7,475.7 240.7,481 244 C486.3 247.3,496.0 250.7,505 254 C514.0 257.3,525.8 260.7,535 264 C544.2 267.3,558.0 269.0,560 274 C562.0 279.0,556.2 287.0,547 294 C537.8 301.0,518.7 309.8,505 316 C491.3 322.2,475.7 327.5,465 331 C454.3 334.5,445.0 336.0,441 337"/><path id="fUnder" d="M132 385 C151.7 376.3,202.5 348.7,250 333 C297.5 317.3,364.2 302.7,417 291 C469.8 279.3,529.8 268.2,567 263 C604.2 257.8,614.5 259.2,640 260 C665.5 260.8,700.3 263.5,720 268 C739.7 272.5,751.7 283.8,758 287"/></svg><span class="seg" id="otn"> on the <span class="gold" data-t="Number">Number</span></span></p>
+  <p>If you close your eyes - Visualise</p>
+</div>
 <div class="bar" id="startBar"><button id="breath">Breath</button><button id="dayBtn">Day</button></div>
 <div class="bar" id="pickBar">
   <button class="ic" id="backPick" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
@@ -49,7 +78,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <button class="ic" id="backRun" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
 </div>
 <button id="watch" class="idle" aria-label="Stopwatch">
-  <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="none" stroke="rgba(220,228,255,.14)" stroke-width="1.5"/><path id="spiral" fill="none" stroke="#eef1ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d=""/></svg>
+  <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="none" stroke="rgba(220,228,255,.14)" stroke-width="1.5"/><defs><linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="140" y2="140"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#b9c0c9"/><stop offset=".55" stop-color="#eef1f5"/><stop offset=".8" stop-color="#8e97a2"/><stop offset="1" stop-color="#dde2e8"/></linearGradient></defs><path id="spiral" fill="none" stroke="url(#silver)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d=""/></svg>
   <span id="wt"></span>
 </button>
 
@@ -236,7 +265,7 @@ const FONTS=[];
 const MOTIONS=['still','spin','tumble','wobble','pulse','sway','roll'];
 const EFFECTS=['none','sparkle','shed','sparkle','shed'];
 
-function makeStyle(prev){let s;for(let k=0;k<40;k++){s={mat:pick(MATKEYS),pal:Math.floor(Math.random()*PALS.length),font:Math.floor(Math.random()*FONTS.length),motion:pick(MOTIONS),eff:pick(EFFECTS),depth:R(.14,.5),bevel:true,tilt:R(-.08,.08)};
+function makeStyle(prev){let s;for(let k=0;k<40;k++){s={mat:pick(MATKEYS),pal:Math.floor(Math.random()*PALS.length),font:Math.floor(Math.random()*FONTS.length),motion:pick(MOTIONS),eff:pick(EFFECTS),depth:R(.07,.16),bevel:true,tilt:R(-.08,.08)};
   if(!prev||(s.mat!==prev.mat&&s.font!==prev.font&&s.pal!==prev.pal&&(s.motion!==prev.motion||s.eff!==prev.eff)))break;}if(window.__forceMat){s.mat=window.__forceMat;s.motion='still';s.eff=window.__forceEff||'none';}return s;}
 
 const sprMat=c=>new THREE.PointsMaterial({size:1,map:GLOW,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
@@ -250,7 +279,7 @@ function rimmed(m){m.onBeforeCompile=sh=>{sh.uniforms.uRimCol=RIM.col;sh.uniform
   m.customProgramCacheKey=()=>'rim';}
 function makeNumber(n,prev){
   const st=makeStyle(prev),font=FONTS[st.font];
-  const geo=new TextGeometry(String(n),{font,size:1,depth:st.depth,curveSegments:LOW?8:14,bevelEnabled:true,bevelThickness:.06,bevelSize:.035,bevelSegments:LOW?3:6});
+  const geo=new TextGeometry(String(n),{font,size:1,depth:st.depth,curveSegments:LOW?8:14,bevelEnabled:true,bevelThickness:.028,bevelSize:.02,bevelSegments:LOW?3:6});
   geo.computeBoundingBox();const bb=geo.boundingBox,hh=bb.max.y-bb.min.y;geo.center();geo.scale(1/hh,1/hh,1/hh);geo.computeBoundingBox();
   const w=geo.boundingBox.max.x-geo.boundingBox.min.x;
   { const P=geo.attributes.position,seed=R(0,99); for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),k=.0025*(Math.sin(x*23+seed)*Math.sin(y*19-seed)+.6*Math.sin(z*31+x*7));P.setXYZ(i,x+k,y+k*.8,z+k*.5);} }   // slight wear: nothing is perfectly straight
@@ -264,12 +293,10 @@ function makeNumber(n,prev){
     pts=new THREE.Points(pg,sprMat());pts.userData.base=M.pts.size;g.add(pts);}
   let halo=null;
   if(st.eff==='halo'){halo=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOW,color:new THREE.Color(PALS[st.pal][0]),transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(2.4,2.4,1);halo.position.z=-.6;g.add(halo);}
-  const og=mergeVertices(geo.clone().deleteAttribute('normal').deleteAttribute('uv').deleteAttribute('uv1'),.002);og.computeVertexNormals();   // smooth normals so the outline has no gaps at corners
-  let outline=null;
-  if((DAY?FADE_DAY:FADE_NIGHT).includes(st.mat)){outline=new THREE.Mesh(og,outlineMat());outline.renderOrder=1;g.add(outline);}else og.dispose();   // only numbers that would vanish into the sky get a fine edge
+  let outline=null;   // no outlines on the flying numbers
   return {n,st,g,mesh,pts,halo,w,outline};
 }
-function disposeNumber(N){if(!N)return;N.g.parent&&N.g.parent.remove(N.g);if(N.outline){N.outline.geometry.dispose();N.outline.material.dispose();}N.mesh.geometry.dispose();N.mesh.material.dispose();if(N.pts){N.pts.geometry.dispose();N.pts.material.dispose();}if(N.halo)N.halo.material.dispose();}
+function disposeNumber(N){if(!N)return;N.g.parent&&N.g.parent.remove(N.g);if(N.halo&&N.halo.parent)N.halo.parent.remove(N.halo);if(N.outline){N.outline.geometry.dispose();N.outline.material.dispose();}N.mesh.geometry.dispose();N.mesh.material.dispose();if(N.pts){N.pts.geometry.dispose();N.pts.material.dispose();}if(N.halo)N.halo.material.dispose();}
 
 /* ---------- particles (sparkle / shed) ---------- */
 const PN=1600,pPos=new Float32Array(PN*3),pCol=new Float32Array(PN*3),pVel=new Float32Array(PN*3),pAge=new Float32Array(PN).fill(9),pLife=new Float32Array(PN);
@@ -361,14 +388,27 @@ function stepOrbit(dt){if(mode!=='third')return;if(!orbit.drag){orbit.yaw+=orbit
   orbit.idle+=dt;if(orbit.idle>6&&!orbit.drag)orbit.auto+=dt;}           // the slow drift resumes once you leave it alone
 const dayBtn=$('dayBtn');
 dayBtn.onclick=e=>{e.stopPropagation();if(mode!=='third')return;DAY=!DAY;dayTarget=DAY?1:0;setLook();dayBtn.textContent=DAY?'Night':'Day';try{localStorage.setItem('tb-day',DAY?'1':'0');}catch(_){}};
+const introEl=$('intro'),introP=[...introEl.querySelectorAll('p')];let introT=[];
+const fLetters=[$('fPen')],fUnder=$('fUnder'),kp=$('kp'),otn=$('otn');
+function resetFocus(){for(const el of [...fLetters,fUnder]){const L=el.getTotalLength();el.style.transition='none';el.style.strokeDasharray=L;el.style.strokeDashoffset=L;el.classList.remove('on');void el.getBoundingClientRect();el.style.transition='';}kp.classList.remove('show');otn.classList.remove('show');}
+function showIntro(){introT.forEach(clearTimeout);introT=[];introEl.classList.remove('out');introP.forEach(p=>p.classList.remove('show'));resetFocus();
+  const at=(t,f)=>introT.push(setTimeout(f,t*1000));
+  at(1.2,()=>introP[0].classList.add('show'));at(3.2,()=>introP[1].classList.add('show'));
+  at(5.4,()=>kp.classList.add('show'));
+  at(5.8,()=>fLetters[0].classList.add('on'));                                      // Focus written in one unbroken pen line, F through s
+  at(7.27,()=>fUnder.classList.add('on'));                                            // then a quick blue stroke underneath, rising to the right
+  at(7.77,()=>otn.classList.add('show'));                                          // straight after the underline lands
+  at(9.1,()=>introP[3].classList.add('show'));}
+function hideIntro(){introT.forEach(clearTimeout);introT=[];introEl.classList.add('out');setTimeout(()=>{if(introEl.classList.contains('out')){introP.forEach(p=>p.classList.remove('show'));resetFocus();}},1500);}
+resetFocus();   // nothing shows until you press Breath
 const breathBtn=$('breath'),pickBtns=[...document.querySelectorAll('#pickBar button')],backRun=$('backRun'),watch=$('watch'),wt=$('wt'),ring=$('ring');
 const on=(el,v)=>el.classList.toggle('on',v);
 function showPick(v){pickBtns.forEach(b=>on(b,v));}
 function showRun(back){on(backRun,back);}
 let hideT=null;
 function reveal(){if(mode!=='session')return;showRun(true);clearTimeout(hideT);hideT=setTimeout(()=>{if(mode==='session')showRun(false);},UI_HIDE);}
-breathBtn.onclick=e=>{e.stopPropagation();if(mode!=='third')return;on(breathBtn,false);on(dayBtn,false);orbit.drag=false;orbit.vy=orbit.vp=0;CAM.yaw=wrapA(CAM.yaw);mode='toPOV';camAnim={t:0,dur:8,f:{...CAM},to:()=>POV,done:()=>{mode='pov';showPick(true);}};};
-$('backPick').onclick=e=>{e.stopPropagation();if(mode!=='pov')return;showPick(false);orbit.yaw=wrapA(orbit.yaw);mode='toThird';camAnim={t:0,dur:7.5,f:{...CAM},to:thirdPose,done:()=>{mode='third';on(breathBtn,true);on(dayBtn,true);}};};
+breathBtn.onclick=e=>{e.stopPropagation();if(mode!=='third')return;on(breathBtn,false);on(dayBtn,false);orbit.drag=false;orbit.vy=orbit.vp=0;CAM.yaw=wrapA(CAM.yaw);showIntro();mode='toPOV';camAnim={t:0,dur:12,f:{...CAM},to:()=>POV,done:()=>{mode='pov';showPick(true);}};};
+$('backPick').onclick=e=>{e.stopPropagation();if(mode!=='pov')return;showPick(false);hideIntro();orbit.yaw=wrapA(orbit.yaw);mode='toThird';camAnim={t:0,dur:7.5,f:{...CAM},to:thirdPose,done:()=>{mode='third';on(breathBtn,true);on(dayBtn,true);}};};
 pickBtns.forEach(b=>{if(b.dataset.n)b.onclick=e=>{e.stopPropagation();if(mode==='pov')startSession(+b.dataset.n);};});
 backRun.onclick=e=>{e.stopPropagation();if(mode==='session'){endSession(false);}else if(mode==='done'){leaveDone();}};
 addEventListener('pointerdown',e=>{if(!e.target.closest('button'))reveal();});
@@ -396,6 +436,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* ---------- session ---------- */
 function startSession(peak){
+  hideIntro();
   on(watch,false);watch.classList.add('off');
   if(ses){disposeNumber(ses.cur);disposeNumber(ses.next);ses=null;}
   const seq=[];for(let i=1;i<=peak;i++)seq.push(i);for(let i=peak-1;i>=1;i--)seq.push(i);
@@ -413,7 +454,7 @@ function updateSession(dt){
   const s=ses;s.t+=dt;const last=s.i===s.seq.length-1;
   if(s.stage==='approach'&&s.t>=T_IN){s.t-=T_IN;s.stage='hold';hooks.onHold(s.cur.n);if(!last){s.next=makeNumber(s.seq[s.i+1],s.cur.st);}}
   else if(s.stage==='hold'&&s.t>=T_HOLD){s.t-=T_HOLD;s.stage='retreat';hooks.onExhaleStart(s.cur.n);breatheOut();}
-  else if(s.stage==='retreat'&&s.t>=T_OUT){s.t-=T_OUT;if(last)s.stage='fade';else{s.stage='flip';pivot.add(s.next.g);s.next.g.visible=false;hooks.onFlip(s.cur.n,s.next.n);}}
+  else if(s.stage==='retreat'&&s.t>=T_OUT){s.t-=T_OUT;if(last)s.stage='fade';else{s.stage='flip';pivot.add(s.next.g);s.next.g.visible=false;if(s.next.halo){numHolder.add(s.next.halo);s.next.halo.position.set(0,0,-.6);s.next.halo.material.opacity=0;}hooks.onFlip(s.cur.n,s.next.n);}}
   else if(s.stage==='flip'&&s.t>=T_FLIP){s.t-=T_FLIP;disposeNumber(s.cur);s.cur=s.next;s.next=null;s.i++;s.first=false;s.stage='approach';hooks.onInhaleStart(s.cur.n);}
   else if(s.stage==='fade'&&s.t>=T_FADE){endSession(true);}
 }
@@ -450,8 +491,12 @@ function placeNumber(){
     pivot.position.x=-wO/2+e*(wO/2+wN/2);pivot.rotation.y=-e*Math.PI;pivot.rotation.x=Math.sin(e*Math.PI)*.12;   // a gentle lift as the page rises
     s.cur.g.position.set(wO/2,0,0);s.cur.g.rotation.set(0,0,0);s.next.g.position.set(wN/2,0,0);s.next.g.rotation.set(0,Math.PI,0);
     const half=e>=.5;s.cur.g.visible=!half;s.next.g.visible=half;   // the swap happens edge-on, where neither face can be seen
+    const thick=1+.6*Math.sin(e*Math.PI)**2;                         // a little thicker through the turn, thickest on its side where the swap happens
+    s.cur.g.scale.set(1,1,thick);s.next.g.scale.set(1,1,thick);
+    const inK=smoother(clamp(p/.5,0,1));                              // the next number's effects arrive while the first is still turning
+    if(s.cur.halo)s.cur.halo.material.opacity=.35*(1-inK);if(s.next.halo)s.next.halo.material.opacity=.35*inK;
   }
-  else s.cur.g.visible=true;
+  else{s.cur.g.visible=true;s.cur.g.scale.set(1,1,1);}
   const fadeK=s.stage==='fade'?1-clamp(s.t/(T_FADE*.8),0,1):1;
   for(const [N,k,dz] of [[s.cur,kA*fadeK,dA],[s.next,kB,dB]]){if(!N)continue;const m=N.mesh.material;if(m.userData.o==null)m.userData.o=m.opacity;m.opacity=m.userData.o*k;if(N.outline)N.outline.material.opacity=.55*k;if(m.userData.dis)m.userData.dis.value=s.stage==='flip'?dz:0;
     if(N.pts){N.pts.material.size=N.pts.userData.base*S;N.pts.material.opacity=k;}}
@@ -459,6 +504,10 @@ function placeNumber(){
   if(!still&&!paused){const P=PALS[st.pal],wp=numHolder.position;
     if(st.eff==='sparkle')for(let j=0;j<2;j++){tmpV.set(R(-.7,.7)*s.cur.w,R(-.6,.6),R(-.3,.3)).multiplyScalar(S).applyQuaternion(numHolder.quaternion).add(wp);emit(tmpV.x,tmpV.y,tmpV.z,0,0,0,coolTint(pick(P)),R(.5,1.1));}
     if(st.eff==='shed')for(let i=0;i<3;i++){tmpV.set(R(-.45,.45)*s.cur.w,R(-.45,.45),0).multiplyScalar(S).applyQuaternion(numHolder.quaternion).add(wp);const v=S*R(.08,.25);emit(tmpV.x,tmpV.y,tmpV.z,R(-v,v),R(-v*.3,v),R(-v,v),coolTint(pick(P)),R(1.2,2.2));}}
+  // during the flip, the next number's sparkle or shed already plays over the turning number, so nothing switches on after the swap
+  if(s.stage==='flip'&&s.next&&!paused){const N=s.next,P=PALS[N.st.pal],k=smoother(clamp(s.t/T_FLIP/.5,0,1));N.g.updateWorldMatrix(true,false);
+    if(N.st.eff==='sparkle')for(let j=0;j<2;j++)if(Math.random()<k){N.g.localToWorld(tmpV.set(R(-.7,.7)*N.w,R(-.6,.6),R(-.3,.3)));emit(tmpV.x,tmpV.y,tmpV.z,0,0,0,coolTint(pick(P)),R(.5,1.1));}
+    if(N.st.eff==='shed')for(let i=0;i<3;i++)if(Math.random()<k){N.g.localToWorld(tmpV.set(R(-.45,.45)*N.w,R(-.45,.45),0));const v=S*R(.08,.25);emit(tmpV.x,tmpV.y,tmpV.z,R(-v,v),R(-v*.3,v),R(-v,v),coolTint(pick(P)),R(1.2,2.2));}}
   pMat.size=Math.max(.01,S*.0035);
   // the sky breathes with you
   const br=s.stage==='approach'?eio(s.t/T_IN):s.stage==='hold'?1:s.stage==='retreat'?1-eio(s.t/T_OUT):0;
