@@ -16,7 +16,14 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#04060d;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:#cdd6f4;font:300 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.3em;transition:opacity 1.2s}
-#load i{display:block;width:44px;height:44px;border-radius:50%;border:1px solid #cdd6f455;border-top-color:#cdd6f4;animation:sp 1.4s linear infinite}
+#load svg{width:min(46vw,200px);height:auto;overflow:visible;animation:lF 4.5s infinite}
+#load path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1}
+#load .p{stroke:#f3f5ff;stroke-width:7.5;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));animation:lP 4.5s infinite}
+#load .u{stroke:#4aa8ff;stroke-width:7;filter:drop-shadow(0 0 4px rgba(74,168,255,.5));animation:lU 4.5s infinite}
+/* the same Focus as the intro: written (1.24 s), underlined, held 1.5 s, faded out smoothly, written again */
+@keyframes lP{0%{stroke-dashoffset:1;animation-timing-function:linear}27.6%,100%{stroke-dashoffset:0}}
+@keyframes lU{0%,35.3%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.3,0,.2,1)}46.4%,100%{stroke-dashoffset:0}}
+@keyframes lF{0%,79.8%{opacity:1;animation-timing-function:ease-in-out}93.3%,100%{opacity:0}}
 @keyframes sp{to{transform:rotate(360deg)}}
 .bar{position:fixed;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:14px;padding:0 16px;pointer-events:none}
 .bar button,#watch{opacity:0;pointer-events:none;transition:opacity .6s ease,background .2s}
@@ -51,7 +58,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   animation:glint 3.6s ease-in-out infinite}
 @keyframes glint{0%{-webkit-mask-position:100% 0;mask-position:100% 0}60%,100%{-webkit-mask-position:0 0;mask-position:0 0}}
 #focusSvg{height:3em;width:auto;vertical-align:-.98em;overflow:visible;margin:-1.2em .05em -.15em .1em}
-#fPen{fill:none;stroke:#f3f5ff;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));transition:stroke-dashoffset 1.12s linear}
+#fPen{fill:none;stroke:#f3f5ff;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 5px rgba(0,0,0,.5));transition:stroke-dashoffset 1.24s linear}
 #fPen.on{stroke-dashoffset:0!important}
 #fUnder{fill:none;stroke:#4aa8ff;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(74,168,255,.5));transition:stroke-dashoffset .5s cubic-bezier(.3,0,.2,1)}
 #fUnder.on{stroke-dashoffset:0!important}
@@ -62,7 +69,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="load"><i></i></div>
+<div id="load"><svg viewBox="110 44 660 402" aria-label="Loading"><path class="p" pathLength="1" d="M152 244 C161.3 239.3,192.0 226.0,208 216 C224.0 206.0,236.8 195.0,248 184 C259.2 173.0,265.2 162.7,275 150 C284.8 137.3,297.5 120.7,307 108 C316.5 95.3,326.3 82.3,332 74 C337.7 65.7,340.5 61.8,341 58 C341.5 54.2,338.0 51.7,335 51 C332.0 50.3,327.7 50.5,323 54 C318.3 57.5,313.3 64.3,307 72 C300.7 79.7,293.3 89.3,285 100 C276.7 110.7,266.0 123.7,257 136 C248.0 148.3,238.7 161.7,231 174 C223.3 186.3,217.3 197.7,211 210 C204.7 222.3,199.3 234.3,193 248 C186.7 261.7,179.7 277.0,173 292 C166.3 307.0,159.2 321.7,153 338 C146.8 354.3,140.2 374.3,136 390 C131.8 405.7,131.2 425.5,128 432 C124.8 438.5,119.5 433.7,117 429 C114.5 424.3,113.3 414.8,113 404 C112.7 393.2,113.3 375.7,115 364 C116.7 352.3,119.7 342.7,123 334 C126.3 325.3,128.8 317.3,135 312 C141.2 306.7,150.8 306.3,160 302 C169.2 297.7,182.5 290.3,190 286 C197.5 281.7,197.3 281.7,205 276 C212.7 270.3,227.5 258.5,236 252 C244.5 245.5,251.3 239.5,256 237 C260.7 234.5,262.2 236.0,264 237 C265.8 238.0,267.5 239.0,267 243 C266.5 247.0,264.3 253.8,261 261 C257.7 268.2,252.3 279.5,247 286 C241.7 292.5,234.7 297.7,229 300 C223.3 302.3,216.3 301.7,213 300 C209.7 298.3,209.3 293.5,209 290 C208.7 286.5,208.3 281.8,211 279 C213.7 276.2,217.7 275.2,225 273 C232.3 270.8,245.7 268.0,255 266 C264.3 264.0,273.2 264.2,281 261 C288.8 257.8,295.5 250.8,302 247 C308.5 243.2,315.8 239.2,320 238 C324.2 236.8,328.2 239.2,327 240 C325.8 240.8,318.3 240.3,313 243 C307.7 245.7,299.2 250.8,295 256 C290.8 261.2,288.0 268.5,288 274 C288.0 279.5,290.8 286.3,295 289 C299.2 291.7,306.2 292.0,313 290 C319.8 288.0,328.3 282.2,336 277 C343.7 271.8,352.2 265.2,359 259 C365.8 252.8,372.8 245.0,377 240 C381.2 235.0,383.7 228.2,384 229 C384.3 229.8,380.5 239.0,379 245 C377.5 251.0,374.7 259.8,375 265 C375.3 270.2,376.8 274.7,381 276 C385.2 277.3,393.8 276.3,400 273 C406.2 269.7,412.8 262.2,418 256 C423.2 249.8,427.8 241.3,431 236 C434.2 230.7,436.8 222.5,437 224 C437.2 225.5,432.5 237.7,432 245 C431.5 252.3,431.8 262.3,434 268 C436.2 273.7,440.2 277.5,445 279 C449.8 280.5,458.0 281.2,463 277 C468.0 272.8,469.7 260.8,475 254 C480.3 247.2,488.3 241.8,495 236 C501.7 230.2,509.0 226.0,515 219 C521.0 212.0,531.0 197.8,531 194 C531.0 190.2,521.0 194.7,515 196 C509.0 197.3,501.0 198.7,495 202 C489.0 205.3,482.7 210.7,479 216 C475.3 221.3,472.7 229.3,473 234 C473.3 238.7,475.7 240.7,481 244 C486.3 247.3,496.0 250.7,505 254 C514.0 257.3,525.8 260.7,535 264 C544.2 267.3,558.0 269.0,560 274 C562.0 279.0,556.2 287.0,547 294 C537.8 301.0,518.7 309.8,505 316 C491.3 322.2,475.7 327.5,465 331 C454.3 334.5,445.0 336.0,441 337"/><path class="u" pathLength="1" d="M132 385 C151.7 376.3,202.5 348.7,250 333 C297.5 317.3,364.2 302.7,417 291 C469.8 279.3,529.8 268.2,567 263 C604.2 257.8,614.5 259.2,640 260 C665.5 260.8,700.3 263.5,720 268 C739.7 272.5,751.7 283.8,758 287"/></svg></div>
 <div id="intro" aria-live="polite">
   <p>Breath <b class="in">IN</b> as the number Comes</p>
   <p>Breath <b class="out">OUT</b> as the number Goes</p>
@@ -396,9 +403,9 @@ function showIntro(){introT.forEach(clearTimeout);introT=[];introEl.classList.re
   at(1.2,()=>introP[0].classList.add('show'));at(3.2,()=>introP[1].classList.add('show'));
   at(5.4,()=>kp.classList.add('show'));
   at(5.8,()=>fLetters[0].classList.add('on'));                                      // Focus written in one unbroken pen line, F through s
-  at(7.27,()=>fUnder.classList.add('on'));                                            // then a quick blue stroke underneath, rising to the right
-  at(7.77,()=>otn.classList.add('show'));                                          // straight after the underline lands
-  at(9.1,()=>introP[3].classList.add('show'));}
+  at(7.39,()=>fUnder.classList.add('on'));                                            // then a quick blue stroke underneath, rising to the right
+  at(7.89,()=>otn.classList.add('show'));                                          // straight after the underline lands
+  at(9.22,()=>introP[3].classList.add('show'));}
 function hideIntro(){introT.forEach(clearTimeout);introT=[];introEl.classList.add('out');setTimeout(()=>{if(introEl.classList.contains('out')){introP.forEach(p=>p.classList.remove('show'));resetFocus();}},1500);}
 resetFocus();   // nothing shows until you press Breath
 const breathBtn=$('breath'),pickBtns=[...document.querySelectorAll('#pickBar button')],backRun=$('backRun'),watch=$('watch'),wt=$('wt'),ring=$('ring');
